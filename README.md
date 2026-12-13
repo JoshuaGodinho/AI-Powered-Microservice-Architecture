@@ -1,22 +1,34 @@
-# AI-Powered Microservice Architecture
+# CartIQ
 
- # 🛒 AI-Powered E-Shop Microservices Architecture with .NET Aspire & GenAI
+**AI-Powered E-Commerce Microservices**
 
-This project demonstrates the development of a **cloud-native, AI-powered E-Commerce platform** using the **.NET Aspire framework**, integrating **Generative AI** capabilities with **Microsoft.Extensions.AI**, **Semantic Kernel**, and **Ollama's Llama/Phi models**.
+A cloud-native e-commerce platform built with **.NET Aspire**, with AI-powered semantic product search and a product Q&A chatbot.
 
-The system is composed of modular microservices such as **Catalog** and **Basket**, powered by PostgreSQL, Redis, and RabbitMQ, and secured with **Keycloak**. It also features intelligent product discovery through **semantic search** and **Q&A chatbots**, enabled by **RAG (Retrieval-Augmented Generation)** flows.
+## Business problem
+Online stores lose sales when shoppers can't find the right product. Keyword search misses intent ("something warm for hiking"), and support teams get flooded with questions the catalog already answers. At the same time, a monolithic shop is hard to scale during traffic spikes and slow to change.
 
----
+## The problem
+Build a store backend that:
+- scales its catalog and cart independently,
+- keeps cart prices in sync when catalog prices change, without tight coupling between services,
+- understands natural-language search and product questions,
+- stays secure, observable and easy to deploy.
 
-## 🚀 What You'll Learn
+## The solution
+- **Microservices with .NET Aspire:** a Catalog service (PostgreSQL) and a Basket service (Redis), orchestrated and observed through an Aspire AppHost.
+- **Event-driven sync:** Catalog publishes events such as `ProductPriceChanged` to **RabbitMQ** through **MassTransit**; Basket subscribes and updates carts, with retries and error handling.
+- **GenAI features:** product descriptions are embedded with **All-MiniLM** (via Ollama) into a vector store for **RAG-based semantic search**, and a **Semantic Kernel** chatbot backed by Llama/Phi answers product questions.
+- **Security:** **Keycloak** identity with JWT bearer authentication on the Basket service.
+- **Deployment:** containerized services deployed to **Azure Container Apps** with `azd`.
 
-- Build **cloud-native distributed architectures** with .NET Aspire
-- Implement microservices using **PostgreSQL**, **Redis**, **RabbitMQ**
-- Architect **event-driven communication** using **MassTransit** and RabbitMQ
-- Secure endpoints using **Keycloak** with **JWT Bearer Authentication**
-- Containerize and deploy services to **Azure Container Apps**
-- Power intelligent features with **GenAI**, **Semantic Kernel**, and **VectorDB**
-- Integrate **Q&A Chatbot** and **Semantic Product Search** using **Ollama**
+## Impact
+- Shoppers find products by meaning, not exact keywords, which can lift conversion and reduce abandoned searches.
+- The chatbot deflects routine product questions from human support.
+- Services scale and deploy independently, so a busy catalog or cart doesn't take the whole store down.
+- Loose coupling through events makes it easy to add services such as ordering or recommendations later.
+
+## Tech stack
+.NET Aspire, C#, PostgreSQL, Redis, RabbitMQ, MassTransit, Keycloak, Semantic Kernel, Ollama (Llama, Phi, All-MiniLM), Docker, Azure Container Apps
 
 ---
 
@@ -72,3 +84,4 @@ The system is composed of modular microservices such as **Catalog** and **Basket
   azd up     # Deploy
   azd down   # Teardown
 
+  ```
