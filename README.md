@@ -1,4 +1,4 @@
-# AI-Powered E-Commerce Microservices
+# CartIQ: AI-Powered E-Commerce Microservices
 
 A cloud-native e-commerce platform built with **.NET Aspire**, with AI-powered semantic product search and a product Q&A chatbot.
 
